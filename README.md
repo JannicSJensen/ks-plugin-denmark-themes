@@ -1,10 +1,12 @@
 # Denmark Themes
 
-A Kiosk Satellite screensaver plugin, initially featuring **23 Christmas pixel-art scenes from Denmark**,
-falling pixel snow, Santa flying across the sky in his sleigh with three reindeer,
-and a Danish calendar candle (*kalenderlys*) that burns down day by day.
-Snowy roofs, warm windows, festive trees, and a limited 64-color palette give the
-scenes an 8-bit holiday look. Everything is bundled and works offline.
+A Kiosk Satellite screensaver plugin with five selectable themes: **Christmas,
+New Year, Spring in Denmark, Summer in Denmark, and Autumn in Denmark**. All five
+themes rotate through the same **23 Danish landmark pixel-art scenes**. The
+Christmas theme keeps its falling snow, Santa and Danish calendar candle
+(*kalenderlys*); New Year adds fireworks, spring adds falling petals, summer adds
+glowing sparkles, and autumn adds falling leaves. Each theme also has its own
+color treatment. Everything is bundled and works offline.
 The Danish weekday and date can be centered at the top, and scene locations can
 optionally be shown at the bottom. No countdown or music.
 
@@ -15,7 +17,7 @@ optionally be shown at the bottom. No countdown or music.
 1. In Kiosk Satellite, open **Settings > Plugin Manager** and turn on **Enable Plugins**.
 2. Choose **Add plugin**, paste `https://github.com/JannicSJensen/ks-plugin-denmark-themes`, and choose **Preview**.
 3. Review the plugin, choose **Trust and install**, and enable **Denmark Themes**.
-4. Open **Screensaver > Screensaver mode** and choose **Denmark Themes (Denmark Christmas)**.
+4. Open **Screensaver > Screensaver mode** and choose **Denmark Themes**.
    It can also be selected in a screensaver schedule.
 
 Requires Kiosk Satellite **2026.11.14** or newer and Android **7.0** or newer.
@@ -44,14 +46,15 @@ added to the rotation. These are artistic interpretations, not documentary photo
 
 | Setting | Default | Behavior |
 | --- | --- | --- |
+| Denmark theme | Christmas | Christmas, New Year, Spring in Denmark, Summer in Denmark, or Autumn in Denmark. |
 | Show day and date | On | Danish weekday and full date centered at the top, using the kiosk's local date and time. |
 | Show scene location | Off | Show the current scene's location centered at the bottom. |
 | Time per scene | 30 seconds | Rotate through all 23 scenes every 5-600 seconds. |
 | Scene sizing | Fill | Fill covers the screen and slowly pans across cropped scenery; Fit shows the whole scene on black. |
-| Snowfall | Steady | Off, Light, Steady, or Blizzard. Blizzard adds faster snow and stronger wind. |
-| Santa flies past | On | A red sleigh and three animated reindeer cross the sky. The first flight begins after five seconds. |
-| Santa flyby interval | 120 seconds | 30-1800 seconds between flight starts. Each flight lasts 12 seconds. |
-| Danish calendar candle | On | A numbered pixel candle in the lower-right corner, burning down toward Christmas Eve. |
+| Snowfall (Christmas) | Steady | Off, Light, Steady, or Blizzard. Blizzard adds faster snow and stronger wind. |
+| Santa flies past (Christmas) | On | A red sleigh and three animated reindeer cross the sky. The first flight begins after five seconds. |
+| Santa flyby interval (Christmas) | 120 seconds | 30-1800 seconds between flight starts. Each flight lasts 12 seconds. |
+| Danish calendar candle (Christmas) | On | A numbered pixel candle in the lower-right corner, burning down toward Christmas Eve. |
 
 Settings apply immediately. Scene rotation and animation pause while the document
 is hidden; Santa's timer resumes without skipping ahead. The effects use a small
@@ -59,6 +62,8 @@ pixel canvas and draw at up to 30 frames per second.
 The date updates automatically at midnight and refreshes when the screensaver
 becomes visible again. Configure both display options in
 **Plugin Manager > Denmark Themes**.
+Christmas-only controls appear when the Christmas theme is selected; the other
+themes use their own animated effects instead.
 
 ## Danish calendar candle
 
@@ -118,7 +123,7 @@ python3 tools/build.py
 ```
 
 The SDK is a compile-time dependency and is not included in the plugin package.
-The build produces `dist/denmark-themes-1.0.0.zip`, its SHA-256 checksum,
+The build produces `dist/denmark-themes-1.1.0.zip`, its SHA-256 checksum,
 and `dist/kiosk-satellite-plugin.json`. The package must stay below 4 MiB,
 including the artwork.
 
@@ -130,7 +135,7 @@ For a browser preview, serve `assets/denmark/` with a local web server and open
 `index.html`. The default preview includes snow and Santa.
 
 For a release, update the manifest version and changelog, commit and push,
-then publish the matching GitHub release tag, such as `v1.0.0`.
+then publish the matching GitHub release tag, such as `v1.1.0`.
 The **Release** GitHub Actions workflow tests and builds the plugin, then attaches
 the ZIP, checksum, and manifest. Installable release assets must be built by Actions.
 

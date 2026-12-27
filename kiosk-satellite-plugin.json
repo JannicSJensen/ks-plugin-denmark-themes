@@ -2,17 +2,25 @@
   "schemaVersion": 1,
   "id": "denmark-themes",
   "name": "Denmark Themes",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "apiVersion": 1,
   "minAndroidSdk": 24,
   "minAppVersion": "2026.11.14",
   "entryClass": "dk.jannicsjensen.kiosk.plugins.DenmarkPhotosPlugin",
-  "description": "Offline Denmark-themed screensavers, starting with 23 Christmas pixel-art scenes, snow, Santa and a calendar candle.",
+  "description": "Offline Denmark-themed screensavers with Christmas, New Year, spring, summer and autumn themes.",
   "author": "JannicSJensen",
   "license": "Apache-2.0",
   "icon": "icon.png",
   "capabilities": ["screensaver"],
   "settings": [
+    {
+      "key": "theme",
+      "type": "select",
+      "title": "Denmark theme",
+      "default": "Christmas",
+      "options": ["Christmas", "New Year", "Spring in Denmark", "Summer in Denmark", "Autumn in Denmark"],
+      "description": "Choose the seasonal look and animated effects for the Denmark screensaver."
+    },
     {
       "key": "showDayDate",
       "type": "boolean",
@@ -36,7 +44,7 @@
       "max": 600,
       "step": 5,
       "unit": "s",
-      "description": "How long each Denmark Christmas scene stays on screen."
+      "description": "How long each Denmark scene stays on screen."
     },
     {
       "key": "fit",
@@ -52,6 +60,7 @@
       "title": "Snowfall",
       "default": "Steady",
       "options": ["Off", "Light", "Steady", "Blizzard"],
+      "visibleWhen": { "key": "theme", "equals": "Christmas" },
       "description": "Animated pixel snow. Blizzard adds faster flakes and stronger wind."
     },
     {
@@ -59,6 +68,7 @@
       "type": "boolean",
       "title": "Santa flies past",
       "default": true,
+      "visibleWhen": { "key": "theme", "equals": "Christmas" },
       "description": "Santa and three reindeer cross the sky, first after five seconds."
     },
     {
@@ -70,7 +80,7 @@
       "max": 1800,
       "step": 30,
       "unit": "s",
-      "visibleWhen": { "key": "santa", "equals": true },
+      "visibleWhen": { "key": "theme", "equals": "Christmas" },
       "description": "Seconds between the start of each sleigh flight."
     },
     {
@@ -78,6 +88,7 @@
       "type": "boolean",
       "title": "Danish calendar candle",
       "default": true,
+      "visibleWhen": { "key": "theme", "equals": "Christmas" },
       "description": "Pixel-art kalenderlys with a flickering flame. Burns through numbers 1-24 in December using the kiosk's local clock."
     }
   ]

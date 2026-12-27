@@ -17,7 +17,7 @@ public final class DenmarkPhotosTest {
         public void publishScreensaverAsset(String key, String title, String entry, Map<String, Object> data) {
             requireActive();
             assert "denmark".equals(key);
-            assert "Denmark Christmas".equals(title);
+            assert "Denmark Themes".equals(title);
             assert "denmark/index.html".equals(entry);
             this.data = new HashMap<>(data);
             publications++;
@@ -38,6 +38,7 @@ public final class DenmarkPhotosTest {
         DenmarkPhotosPlugin plugin = new DenmarkPhotosPlugin();
         plugin.start(host, Collections.emptyMap());
         assert Double.valueOf(30).equals(host.data.get("interval"));
+        assert "Christmas".equals(host.data.get("theme"));
         assert "cover".equals(host.data.get("fit"));
         assert "Steady".equals(host.data.get("snow"));
         assert Boolean.TRUE.equals(host.data.get("santa"));
@@ -49,11 +50,13 @@ public final class DenmarkPhotosTest {
         assert host.publications == 1 : "Unchanged settings restarted the slideshow";
 
         Map<String, Object> settings = new HashMap<>();
+        settings.put("theme", "Summer in Denmark");
         settings.put("interval", 60);
         settings.put("fit", "Fit");
         plugin.configure(settings);
         assert host.publications == 2;
         assert Double.valueOf(60).equals(host.data.get("interval"));
+        assert "Summer in Denmark".equals(host.data.get("theme"));
         assert "contain".equals(host.data.get("fit"));
         settings.put("snow", "Blizzard");
         settings.put("santa", false);
@@ -95,6 +98,12 @@ public final class DenmarkPhotosTest {
             } catch (IllegalArgumentException expected) {}
         }
         settings.put("interval", 30);
+        settings.put("theme", "invalid");
+        try {
+            plugin.configure(settings);
+            throw new AssertionError("Invalid theme accepted");
+        } catch (IllegalArgumentException expected) {}
+        settings.put("theme", "Summer in Denmark");
         settings.put("fit", "Stretch");
         try {
             plugin.configure(settings);

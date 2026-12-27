@@ -12,7 +12,7 @@ const CALENDAR_DIGITS = [
   ["111", "101", "111", "001", "111"]
 ];
 
-class DenmarkChristmas {
+class DenmarkThemeEffects {
   constructor(canvas, options, environment = window) {
     this.canvas = canvas;
     this.context = canvas.getContext("2d");
@@ -40,20 +40,36 @@ class DenmarkChristmas {
     this.canvas.width = Math.max(1, Math.round(width / scale));
     this.canvas.height = Math.max(1, Math.round(height / scale));
     this.context.imageSmoothingEnabled = false;
-    const count = { Off: 0, Light: 32, Steady: 90, Blizzard: 180 }[this.options.snow];
+    const christmas = !this.options.theme || this.options.theme === "Christmas";
+    const count = christmas ? { Off: 0, Light: 32, Steady: 90, Blizzard: 180 }[this.options.snow] : 0;
     this.flakes = Array.from({ length: count }, () => ({
       x: Math.random() * this.canvas.width,
       y: Math.random() * this.canvas.height,
       speed: 8 + Math.random() * 18,
       size: Math.random() < 0.2 ? 2 : 1
     }));
+    const seasonalCount = {
+      "Spring in Denmark": 48,
+      "Summer in Denmark": 28,
+      "Autumn in Denmark": 48
+    }[this.options.theme] || 0;
+    this.seasonalParticles = Array.from({ length: seasonalCount }, () => ({
+      x: Math.random() * this.canvas.width,
+      y: Math.random() * this.canvas.height,
+      speed: 8 + Math.random() * 18,
+      phase: Math.random() * Math.PI * 2,
+      size: 1 + Math.floor(Math.random() * 2)
+    }));
   }
 
   resume() {
     this.environment.cancelAnimationFrame(this.request);
     this.lastFrame = null;
+    const christmas = !this.options.theme || this.options.theme === "Christmas";
+    const seasonal = ["New Year", "Spring in Denmark", "Summer in Denmark", "Autumn in Denmark"]
+      .includes(this.options.theme);
     if (!this.stopped && !this.environment.document.hidden &&
-        (this.options.snow !== "Off" || this.options.santa || this.options.candle)) {
+        (christmas ? this.options.snow !== "Off" || this.options.santa || this.options.candle : seasonal)) {
       this.request = this.environment.requestAnimationFrame(this.frame);
     }
   }
@@ -69,19 +85,79 @@ class DenmarkChristmas {
     const context = this.context;
     const { width, height } = this.canvas;
     context.clearRect(0, 0, width, height);
-    this.drawSanta(context, width, height);
-    const blizzard = this.options.snow === "Blizzard";
-    context.fillStyle = "#e6f4ff";
-    for (const flake of this.flakes) {
-      flake.x = (flake.x + (blizzard ? 24 : 4) * delta) % width;
-      flake.y += flake.speed * (blizzard ? 2 : 1) * delta;
-      if (flake.y > height) {
-        flake.y = -flake.size;
-        flake.x = Math.random() * width;
+    if (!this.options.theme || this.options.theme === "Christmas") {
+      this.drawSanta(context, width, height);
+      const blizzard = this.options.snow === "Blizzard";
+      context.fillStyle = "#e6f4ff";
+      for (const flake of this.flakes) {
+        flake.x = (flake.x + (blizzard ? 24 : 4) * delta) % width;
+        flake.y += flake.speed * (blizzard ? 2 : 1) * delta;
+        if (flake.y > height) {
+          flake.y = -flake.size;
+          flake.x = Math.random() * width;
+        }
+        context.fillRect(Math.floor(flake.x), Math.floor(flake.y), flake.size, flake.size);
       }
-      context.fillRect(Math.floor(flake.x), Math.floor(flake.y), flake.size, flake.size);
+      if (this.options.candle) this.drawCandle(context, width, height, new Date());
+    } else {
+      this.drawSeasonalTheme(context, width, height, delta);
     }
-    if (this.options.candle) this.drawCandle(context, width, height, new Date());
+  }
+
+  drawSeasonalTheme(context, width, height, delta) {
+    if (this.options.theme === "New Year") {
+      const phase = this.elapsed % 5;
+      const bursts = [
+        { start: 0, x: width * 0.28, y: height * 0.24, color: "#ffdb63" },
+        { start: 1.7, x: width * 0.68, y: height * 0.18, color: "#ff7185" },
+        { start: 3.1, x: width * 0.48, y: height * 0.33, color: "#77dcff" }
+      ];
+      for (const burst of bursts) {
+        const age = phase - burst.start;
+        if (age < 0 || age > 1.15) continue;
+        context.fillStyle = burst.color;
+        const radius = 5 + age * Math.min(width, height) * 0.2;
+        for (let ray = 0; ray < 20; ray++) {
+          const angle = ray * Math.PI * 2 / 20;
+          const x = Math.round(burst.x + Math.cos(angle) * radius);
+          const y = Math.round(burst.y + Math.sin(angle) * radius);
+          context.fillRect(x, y, 2, 2);
+        }
+      }
+      return;
+    }
+
+    const palette = this.options.theme === "Spring in Denmark"
+      ? ["#ffd1df", "#fff0a8", "#f7b6ce"]
+      : this.options.theme === "Autumn in Denmark"
+        ? ["#d95c32", "#f2a638", "#a94d34"]
+        : ["#fff0a8", "#ffe078", "#fff8d1"];
+    for (const particle of this.seasonalParticles) {
+      particle.phase += delta * 2;
+      if (this.options.theme === "Autumn in Denmark" || this.options.theme === "Spring in Denmark") {
+        particle.x += Math.sin(particle.phase) * delta * 13;
+        particle.y += particle.speed * delta;
+        if (particle.y > height + 4) {
+          particle.y = -4;
+          particle.x = Math.random() * width;
+        }
+      } else {
+        particle.y -= particle.speed * delta;
+        if (particle.y < -4) {
+          particle.y = height + 4;
+          particle.x = Math.random() * width;
+        }
+      }
+      context.fillStyle = palette[Math.floor(particle.phase) % palette.length];
+      const x = Math.floor(particle.x);
+      const y = Math.floor(particle.y);
+      if (this.options.theme === "Summer in Denmark") {
+        context.fillRect(x, y - 1, 1, 3);
+        context.fillRect(x - 1, y, 3, 1);
+      } else {
+        context.fillRect(x, y, particle.size + 1, particle.size);
+      }
+    }
   }
 
   static candleState(date) {
@@ -93,7 +169,7 @@ class DenmarkChristmas {
   }
 
   drawCandle(context, width, height, date) {
-    const state = DenmarkChristmas.candleState(date);
+    const state = DenmarkThemeEffects.candleState(date);
     const x = width - 34;
     const bottom = height - 13;
     const fullHeight = Math.min(156, Math.max(24, height - 35));

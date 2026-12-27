@@ -12,6 +12,7 @@
     if (!options || typeof options !== "object" || Array.isArray(options)) {
       throw new Error("Invalid slideshow options.");
     }
+    if (options.theme === undefined) options.theme = "Christmas";
     if (options.interval === undefined) options.interval = 30;
     if (options.fit === undefined) options.fit = "cover";
     if (options.snow === undefined) options.snow = "Steady";
@@ -20,7 +21,8 @@
     if (options.candle === undefined) options.candle = true;
     if (options.showDayDate === undefined) options.showDayDate = true;
     if (options.showLocation === undefined) options.showLocation = false;
-    if (!Number.isFinite(options.interval) || options.interval < 5 || options.interval > 600 ||
+    if (!["Christmas", "New Year", "Spring in Denmark", "Summer in Denmark", "Autumn in Denmark"].includes(options.theme) ||
+        !Number.isFinite(options.interval) || options.interval < 5 || options.interval > 600 ||
         !["cover", "contain"].includes(options.fit) ||
         !["Off", "Light", "Steady", "Blizzard"].includes(options.snow) ||
         typeof options.santa !== "boolean" || !Number.isFinite(options.santaInterval) ||
@@ -29,15 +31,16 @@
         typeof options.showLocation !== "boolean") {
       throw new Error("Invalid slideshow settings.");
     }
-    new DenmarkChristmas(document.getElementById("effects"), options);
+    new DenmarkThemeEffects(document.getElementById("effects"), options);
     new DayDateHeader(document.getElementById("day-date"), options.showDayDate);
   } catch (failure) {
-    error.textContent = "Cannot start Denmark Christmas: " + failure.message;
+    error.textContent = "Cannot start Denmark Themes: " + failure.message;
     error.hidden = false;
     return;
   }
 
   photo.style.objectFit = options.fit;
+  photo.dataset.theme = options.theme;
   if (options.fit === "cover") {
     photo.style.animation = "pan " + options.interval / 2 + "s ease-in-out infinite alternate";
   }

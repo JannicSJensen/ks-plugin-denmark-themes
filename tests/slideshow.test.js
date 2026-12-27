@@ -11,7 +11,7 @@ const sceneScript = fs.readFileSync(path.join(__dirname, "../assets/denmark/scen
 const scenes = vm.runInNewContext(sceneScript + "\nDENMARK_SCENES;");
 
 function setup(options = {}) {
-  const photo = { style: {}, hidden: true };
+  const photo = { style: {}, dataset: {}, hidden: true };
   const sceneLocation = { hidden: true };
   const error = { hidden: true };
   const pending = [];
@@ -27,7 +27,7 @@ function setup(options = {}) {
   };
   vm.runInNewContext(sceneScript + "\n" + script, {
     document,
-    DenmarkChristmas: function (canvas, options) { animationOptions = options; },
+    DenmarkThemeEffects: function (canvas, options) { animationOptions = options; },
     DayDateHeader: function (element, enabled) { showDayDate = enabled; },
     location: { hash: "#" + encodeURIComponent(JSON.stringify(options)) },
     Image: function () { pending.push(this); },
@@ -106,7 +106,7 @@ test("invalid settings fail visibly without starting a slideshow", () => {
     { candle: "true" }, { showDayDate: "true" }, { showLocation: "true" }]) {
     const state = setup(options);
     assert.equal(state.error.hidden, false);
-    assert.match(state.error.textContent, /Cannot start Denmark Christmas/);
+    assert.match(state.error.textContent, /Cannot start Denmark Themes/);
     assert.equal(state.pending.length, 0);
     assert.equal(state.timers.size, 0);
   }
@@ -115,6 +115,7 @@ test("invalid settings fail visibly without starting a slideshow", () => {
 test("passes animation defaults for existing installations and honors disabled effects", () => {
   const defaults = setup({ interval: 60, fit: "contain" });
   assert.equal(defaults.animationOptions.snow, "Steady");
+  assert.equal(defaults.animationOptions.theme, "Christmas");
   assert.equal(defaults.animationOptions.santa, true);
   assert.equal(defaults.animationOptions.santaInterval, 120);
   assert.equal(defaults.animationOptions.candle, true);
@@ -132,4 +133,14 @@ test("passes animation defaults for existing installations and honors disabled e
   assert.equal(disabled.showDayDate, false);
   disabled.pending[0].onload();
   assert.equal(disabled.sceneLocation.hidden, true);
+});
+
+test("passes each valid seasonal theme through and rejects unknown themes", () => {
+  for (const theme of ["Christmas", "New Year", "Spring in Denmark", "Summer in Denmark", "Autumn in Denmark"]) {
+    const state = setup({ theme });
+    assert.equal(state.animationOptions.theme, theme);
+  }
+  const invalid = setup({ theme: "Winter" });
+  assert.equal(invalid.error.hidden, false);
+  assert.match(invalid.error.textContent, /Cannot start Denmark Themes/);
 });

@@ -11,6 +11,12 @@ public final class DenmarkPhotosPlugin implements KioskPlugin {
     private Map<String, Object> published;
 
     private static Map<String, Object> options(Map<String, Object> settings) {
+        Object theme = settings.containsKey("theme") ? settings.get("theme") : "Christmas";
+        if (!"Christmas".equals(theme) && !"New Year".equals(theme) &&
+            !"Spring in Denmark".equals(theme) && !"Summer in Denmark".equals(theme) &&
+            !"Autumn in Denmark".equals(theme)) {
+            throw new IllegalArgumentException("Choose a valid Denmark theme.");
+        }
         Object showDayDate = settings.containsKey("showDayDate") ? settings.get("showDayDate") : true;
         if (!(showDayDate instanceof Boolean)) {
             throw new IllegalArgumentException("Show day and date must be a boolean.");
@@ -53,6 +59,7 @@ public final class DenmarkPhotosPlugin implements KioskPlugin {
             throw new IllegalArgumentException("Santa flyby interval must be between 30 and 1800 seconds.");
         }
         Map<String, Object> data = new LinkedHashMap<>();
+        data.put("theme", theme);
         data.put("showDayDate", showDayDate);
         data.put("showLocation", showLocation);
         data.put("interval", seconds);
@@ -67,13 +74,13 @@ public final class DenmarkPhotosPlugin implements KioskPlugin {
     @Override public void start(PluginHost host, Map<String, Object> settings) {
         this.host = host;
         configure(settings);
-        host.status("Ready. Choose Denmark Themes (Denmark Christmas) in Screensaver > Screensaver mode.", false);
+        host.status("Ready. Choose Denmark Themes in Screensaver > Screensaver mode.", false);
     }
 
     @Override public void configure(Map<String, Object> settings) {
         Map<String, Object> data = options(settings);
         if (!data.equals(published)) {
-            host.publishScreensaverAsset("denmark", "Denmark Christmas", "denmark/index.html", data);
+            host.publishScreensaverAsset("denmark", "Denmark Themes", "denmark/index.html", data);
             published = data;
         }
     }

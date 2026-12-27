@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Added selectable Christmas, New Year, Spring, Summer and Autumn themes.
+- Added fireworks, falling petals, summer sparkles and falling leaves.
+- Kept the existing Denmark scenes and Christmas effects as the default theme.
+
 ## 1.0.0
 
 - Initial Denmark Themes plugin, based on Denmark Christmas 1.3.2.

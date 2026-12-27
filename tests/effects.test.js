@@ -7,7 +7,7 @@ const path = require("node:path");
 const test = require("node:test");
 const vm = require("node:vm");
 const script = fs.readFileSync(path.join(__dirname, "../assets/denmark/effects.js"), "utf8");
-const Animation = vm.runInNewContext(script + "\nDenmarkChristmas;");
+const Animation = vm.runInNewContext(script + "\nDenmarkThemeEffects;");
 
 function setup(options = {}) {
   const frames = new Map();
@@ -141,4 +141,18 @@ test("disabled effects do no frame work and portrait resize keeps a bounded pixe
   assert.ok(state.canvas.height <= 480);
   assert.ok(state.canvas.height > state.canvas.width);
   assert.equal(state.frames.size, 0);
+});
+
+test("seasonal themes animate their own effects without Christmas snow or Santa", () => {
+  for (const theme of ["New Year", "Spring in Denmark", "Summer in Denmark", "Autumn in Denmark"]) {
+    const state = setup({ theme, snow: "Steady", santa: true, candle: true });
+    assert.equal(state.animation.flakes.length, 0);
+    assert.equal(state.frames.size, 1);
+    state.tick(0);
+    state.tick(40);
+    assert.ok(state.drawing.length > 0, theme + " should draw seasonal effects");
+    assert.equal(state.drawing.some((pixel) => pixel.color === "#df343e"), false);
+    assert.equal(state.drawing.some((pixel) => pixel.color === "#fff1cf"), false);
+    state.animation.stop();
+  }
 });
