@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "id": "denmark-themes",
   "name": "Denmark Themes",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "apiVersion": 1,
   "minAndroidSdk": 24,
   "minAppVersion": "2026.11.14",
   "entryClass": "dk.jannicsjensen.kiosk.plugins.DenmarkPhotosPlugin",
-  "description": "Offline Denmark-themed screensavers with Christmas, New Year, spring, summer and autumn themes.",
+  "description": "Offline Denmark-themed screensavers with unique Christmas, New Year, spring, summer and autumn artwork.",
   "author": "JannicSJensen",
   "license": "Apache-2.0",
   "icon": "icon.png",
@@ -44,6 +44,7 @@
       "max": 600,
       "step": 5,
       "unit": "s",
+      "visibleWhen": { "key": "theme", "equals": "Christmas" },
       "description": "How long each Denmark scene stays on screen."
     },
     {

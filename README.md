@@ -1,12 +1,12 @@
 # Denmark Themes
 
 A Kiosk Satellite screensaver plugin with five selectable themes: **Christmas,
-New Year, Spring in Denmark, Summer in Denmark, and Autumn in Denmark**. All five
-themes rotate through the same **23 Danish landmark pixel-art scenes**. The
-Christmas theme keeps its falling snow, Santa and Danish calendar candle
-(*kalenderlys*); New Year adds fireworks, spring adds falling petals, summer adds
-glowing sparkles, and autumn adds falling leaves. Each theme also has its own
-color treatment. Everything is bundled and works offline.
+New Year, Spring in Denmark, Summer in Denmark, and Autumn in Denmark**. Christmas
+rotates through **23 Danish landmark pixel-art scenes**. Each other theme has its
+own dedicated seasonal image: New Year fireworks over Nyhavn, a spring garden in
+Odense, a summer view of Grenen, Skagen, and an autumn Danish village. New Year
+adds animated fireworks, spring adds falling petals, summer adds glowing
+sparkles, and autumn adds falling leaves. Everything is bundled and works offline.
 The Danish weekday and date can be centered at the top, and scene locations can
 optionally be shown at the bottom. No countdown or music.
 
@@ -16,9 +16,9 @@ optionally be shown at the bottom. No countdown or music.
 | --- | --- |
 | <img src="docs/screenshots/christmas.png" alt="Christmas theme with falling snow and the calendar candle" width="640"> | <img src="docs/screenshots/new-year.png" alt="New Year theme with fireworks over Nyhavn" width="640"> |
 | **Spring in Denmark** | **Summer in Denmark** |
-| <img src="docs/screenshots/spring.png" alt="Spring theme with falling petals over Nyhavn" width="640"> | <img src="docs/screenshots/summer.png" alt="Summer theme with glowing sparkles over Nyhavn" width="640"> |
+| <img src="docs/screenshots/spring.png" alt="Spring theme with falling petals in a Danish garden" width="640"> | <img src="docs/screenshots/summer.png" alt="Summer theme with glowing sparkles at Grenen, Skagen" width="640"> |
 | **Autumn in Denmark** | |
-| <img src="docs/screenshots/autumn.png" alt="Autumn theme with falling leaves over Nyhavn" width="640"> | |
+| <img src="docs/screenshots/autumn.png" alt="Autumn theme with falling leaves in a Danish village" width="640"> | |
 
 ## Installation
 
@@ -59,7 +59,7 @@ added to the rotation. These are artistic interpretations, not documentary photo
 | Denmark theme | Christmas | Christmas, New Year, Spring in Denmark, Summer in Denmark, or Autumn in Denmark. |
 | Show day and date | On | Danish weekday and full date centered at the top, using the kiosk's local date and time. |
 | Show scene location | Off | Show the current scene's location centered at the bottom. |
-| Time per scene | 30 seconds | Rotate through all 23 scenes every 5-600 seconds. |
+| Time per scene (Christmas) | 30 seconds | Rotate through all 23 Christmas scenes every 5-600 seconds. Other themes show their dedicated seasonal image. |
 | Scene sizing | Fill | Fill covers the screen and slowly pans across cropped scenery; Fit shows the whole scene on black. |
 | Snowfall (Christmas) | Steady | Off, Light, Steady, or Blizzard. Blizzard adds faster snow and stronger wind. |
 | Santa flies past (Christmas) | On | A red sleigh and three animated reindeer cross the sky. The first flight begins after five seconds. |
@@ -97,11 +97,12 @@ Kiosk Satellite contacts GitHub to install and update the plugin.
 
 ## Artwork credits and licenses
 
-Christmas artwork was created with AI assistance for this plugin, then cropped
-into individual scenes, reduced to 480 pixels wide, and quantized to 64 colors.
+Artwork was created with AI assistance for this plugin. The 23 Christmas scenes
+were cropped into individual 480-pixel-wide images and quantized to 64 colors.
 The first three scenes are adaptations based on the openly licensed photographs
 below and retain their respective ShareAlike licenses. The twenty additional
-scenes are original AI-assisted artwork by JannicSJensen, licensed under
+Christmas scenes and four seasonal theme images are original AI-assisted artwork
+by JannicSJensen, licensed under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
 Attribution is also bundled at `assets/denmark/photos/credits.json`.
 The original pixel-art plugin icon is by JannicSJensen and licensed under
@@ -133,19 +134,21 @@ python3 tools/build.py
 ```
 
 The SDK is a compile-time dependency and is not included in the plugin package.
-The build produces `dist/denmark-themes-1.1.0.zip`, its SHA-256 checksum,
+The build produces `dist/denmark-themes-1.2.0.zip`, its SHA-256 checksum,
 and `dist/kiosk-satellite-plugin.json`. The package must stay below 4 MiB,
 including the artwork.
 
-To change scenes, replace the bundled PNGs and update the credits in both
-this README and `assets/denmark/photos/credits.json`. Keep the filenames or
-update `assets/denmark/scenes.js`. Only use artwork you have permission to distribute.
+To change Christmas scenes, replace PNGs under `assets/denmark/photos/` and update
+`DENMARK_SCENES` in `assets/denmark/scenes.js`. To change a seasonal background,
+replace its PNG under `assets/denmark/themes/` and update
+`DENMARK_THEME_SCENES`. Record artwork credits in this README and
+`assets/denmark/photos/credits.json`. Only use artwork you have permission to distribute.
 
 For a browser preview, serve `assets/denmark/` with a local web server and open
 `index.html`. The default preview includes snow and Santa.
 
 For a release, update the manifest version and changelog, commit and push,
-then publish the matching GitHub release tag, such as `v1.1.0`.
+then publish the matching GitHub release tag, such as `v1.2.0`.
 The **Release** GitHub Actions workflow tests and builds the plugin, then attaches
 the ZIP, checksum, and manifest. Installable release assets must be built by Actions.
 

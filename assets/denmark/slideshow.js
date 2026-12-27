@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const photos = DENMARK_SCENES;
+  let photos;
   const photo = document.getElementById("photo");
   const sceneLocation = document.getElementById("scene-location");
   const error = document.getElementById("error");
@@ -31,6 +31,7 @@
         typeof options.showLocation !== "boolean") {
       throw new Error("Invalid slideshow settings.");
     }
+    photos = options.theme === "Christmas" ? DENMARK_SCENES : [DENMARK_THEME_SCENES[options.theme]];
     new DenmarkThemeEffects(document.getElementById("effects"), options);
     new DayDateHeader(document.getElementById("day-date"), options.showDayDate);
   } catch (failure) {
@@ -40,7 +41,6 @@
   }
 
   photo.style.objectFit = options.fit;
-  photo.dataset.theme = options.theme;
   if (options.fit === "cover") {
     photo.style.animation = "pan " + options.interval / 2 + "s ease-in-out infinite alternate";
   }
@@ -51,7 +51,7 @@
   function schedule() {
     clearTimeout(timer);
     photo.style.animationPlayState = document.hidden ? "paused" : "running";
-    if (!document.hidden && !loading) {
+    if (!document.hidden && !loading && photos.length > 1) {
       timer = setTimeout(advance, options.interval * 1000);
     }
   }

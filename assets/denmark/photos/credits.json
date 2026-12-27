@@ -60,5 +60,17 @@
       "rubjerg-knude.png",
       "lokken.png"
     ]
+  },
+  "seasonalArtwork": {
+    "author": "JannicSJensen, with AI assistance",
+    "description": "Original pixel-art background illustrations for the New Year, spring, summer and autumn themes.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "files": [
+      { "file": "themes/new-year.png", "theme": "New Year", "subject": "Nyhavn fireworks" },
+      { "file": "themes/spring.png", "theme": "Spring in Denmark", "subject": "Spring garden in Odense" },
+      { "file": "themes/summer.png", "theme": "Summer in Denmark", "subject": "Grenen, Skagen" },
+      { "file": "themes/autumn.png", "theme": "Autumn in Denmark", "subject": "Danish village in autumn" }
+    ]
   }
 }

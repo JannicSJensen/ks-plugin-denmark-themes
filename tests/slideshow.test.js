@@ -8,7 +8,8 @@ const test = require("node:test");
 const vm = require("node:vm");
 const script = fs.readFileSync(path.join(__dirname, "../assets/denmark/slideshow.js"), "utf8");
 const sceneScript = fs.readFileSync(path.join(__dirname, "../assets/denmark/scenes.js"), "utf8");
-const scenes = vm.runInNewContext(sceneScript + "\nDENMARK_SCENES;");
+const sceneData = vm.runInNewContext(sceneScript + "\n({ christmas: DENMARK_SCENES, themes: DENMARK_THEME_SCENES });");
+const scenes = sceneData.christmas;
 
 function setup(options = {}) {
   const photo = { style: {}, dataset: {}, hidden: true };
@@ -143,4 +144,17 @@ test("passes each valid seasonal theme through and rejects unknown themes", () =
   const invalid = setup({ theme: "Winter" });
   assert.equal(invalid.error.hidden, false);
   assert.match(invalid.error.textContent, /Cannot start Denmark Themes/);
+});
+
+test("selects the dedicated seasonal image and leaves static themes on screen", () => {
+  for (const [theme, scene] of Object.entries(sceneData.themes)) {
+    const state = setup({ theme, interval: 5, showLocation: true });
+    assert.equal(state.pending[0].src, scene.src);
+    assert.equal(fs.existsSync(path.join(__dirname, "../assets/denmark", scene.src)), true);
+    state.pending[0].onload();
+    assert.equal(state.photo.src, scene.src);
+    assert.equal(state.sceneLocation.textContent, scene.title);
+    assert.equal(state.sceneLocation.hidden, false);
+    assert.equal(state.timers.size, 0, theme + " should not schedule a duplicate image");
+  }
 });

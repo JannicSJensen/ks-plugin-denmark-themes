@@ -24,3 +24,10 @@ const DENMARK_SCENES = [
   { src: "photos/rubjerg-knude.png", title: "Rubjerg Knude Lighthouse" },
   { src: "photos/lokken.png", title: "Lokken beach" }
 ];
+
+const DENMARK_THEME_SCENES = {
+  "New Year": { src: "themes/new-year.png", title: "New Year's Eve in Copenhagen" },
+  "Spring in Denmark": { src: "themes/spring.png", title: "Spring in Odense" },
+  "Summer in Denmark": { src: "themes/summer.png", title: "Grenen, Skagen in summer" },
+  "Autumn in Denmark": { src: "themes/autumn.png", title: "Autumn in Denmark" }
+};
