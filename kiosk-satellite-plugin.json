@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "denmark-themes",
+  "name": "Denmark Themes",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAndroidSdk": 24,
+  "minAppVersion": "2026.11.14",
+  "entryClass": "dk.jannicsjensen.kiosk.plugins.DenmarkPhotosPlugin",
+  "description": "Offline Denmark-themed screensavers, starting with 23 Christmas pixel-art scenes, snow, Santa and a calendar candle.",
+  "author": "JannicSJensen",
+  "license": "Apache-2.0",
+  "icon": "icon.png",
+  "capabilities": ["screensaver"],
+  "settings": [
+    {
+      "key": "showDayDate",
+      "type": "boolean",
+      "title": "Show day and date",
+      "default": true,
+      "description": "Show the Danish weekday and full date centered at the top, using the kiosk's local clock."
+    },
+    {
+      "key": "showLocation",
+      "type": "boolean",
+      "title": "Show scene location",
+      "default": false,
+      "description": "Show each scene's location at the bottom of the screen."
+    },
+    {
+      "key": "interval",
+      "type": "number",
+      "title": "Time per scene",
+      "default": 30,
+      "min": 5,
+      "max": 600,
+      "step": 5,
+      "unit": "s",
+      "description": "How long each Denmark Christmas scene stays on screen."
+    },
+    {
+      "key": "fit",
+      "type": "select",
+      "title": "Scene sizing",
+      "default": "Fill",
+      "options": ["Fill", "Fit"],
+      "description": "Fill crops the edges to cover the screen. Fit shows the whole scene on black."
+    },
+    {
+      "key": "snow",
+      "type": "select",
+      "title": "Snowfall",
+      "default": "Steady",
+      "options": ["Off", "Light", "Steady", "Blizzard"],
+      "description": "Animated pixel snow. Blizzard adds faster flakes and stronger wind."
+    },
+    {
+      "key": "santa",
+      "type": "boolean",
+      "title": "Santa flies past",
+      "default": true,
+      "description": "Santa and three reindeer cross the sky, first after five seconds."
+    },
+    {
+      "key": "santaInterval",
+      "type": "number",
+      "title": "Santa flyby interval",
+      "default": 120,
+      "min": 30,
+      "max": 1800,
+      "step": 30,
+      "unit": "s",
+      "visibleWhen": { "key": "santa", "equals": true },
+      "description": "Seconds between the start of each sleigh flight."
+    },
+    {
+      "key": "candle",
+      "type": "boolean",
+      "title": "Danish calendar candle",
+      "default": true,
+      "description": "Pixel-art kalenderlys with a flickering flame. Burns through numbers 1-24 in December using the kiosk's local clock."
+    }
+  ]
+}
