@@ -10,6 +10,16 @@ color treatment. Everything is bundled and works offline.
 The Danish weekday and date can be centered at the top, and scene locations can
 optionally be shown at the bottom. No countdown or music.
 
+## Screenshots
+
+| **Christmas** | **New Year** |
+| --- | --- |
+| <img src="docs/screenshots/christmas.png" alt="Christmas theme with falling snow and the calendar candle" width="640"> | <img src="docs/screenshots/new-year.png" alt="New Year theme with fireworks over Nyhavn" width="640"> |
+| **Spring in Denmark** | **Summer in Denmark** |
+| <img src="docs/screenshots/spring.png" alt="Spring theme with falling petals over Nyhavn" width="640"> | <img src="docs/screenshots/summer.png" alt="Summer theme with glowing sparkles over Nyhavn" width="640"> |
+| **Autumn in Denmark** | |
+| <img src="docs/screenshots/autumn.png" alt="Autumn theme with falling leaves over Nyhavn" width="640"> | |
+
 ## Installation
 
 [![Install in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=JannicSJensen/ks-plugin-denmark-themes)
