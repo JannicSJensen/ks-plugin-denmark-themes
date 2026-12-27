@@ -1,5 +1,5 @@
 {
-  "modifications": "AI-assisted Christmas pixel-art adaptations of the first three source photographs. All artwork cropped into individual scenes, resized to 480 pixels wide and quantized to 64 colors. Fill mode crops only the displayed view.",
+  "modifications": "AI-assisted Christmas pixel-art adaptations of the first three source photographs. Existing Christmas scenes and the original four seasonal images retain their 480-pixel-wide, 64-color artwork. New collection images are individually cropped to 320x180 and quantized to 32 colors. Fill mode crops only the displayed view.",
   "photos": [
     {
       "file": "nyhavn.png",
@@ -58,12 +58,14 @@
       "mons-klint.png",
       "stevns-klint.png",
       "rubjerg-knude.png",
-      "lokken.png"
+      "lokken.png",
+      "ebeltoft.png",
+      "dragor.png"
     ]
   },
   "seasonalArtwork": {
     "author": "JannicSJensen, with AI assistance",
-    "description": "Original pixel-art background illustrations for the New Year, spring, summer and autumn themes.",
+    "description": "Original pixel-art illustrations for the New Year, spring, summer and autumn themes. The license covers the four initial images and all PNG files in the collection directories below.",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "files": [
@@ -71,6 +73,28 @@
       { "file": "themes/spring.png", "theme": "Spring in Denmark", "subject": "Spring garden in Odense" },
       { "file": "themes/summer.png", "theme": "Summer in Denmark", "subject": "Grenen, Skagen" },
       { "file": "themes/autumn.png", "theme": "Autumn in Denmark", "subject": "Danish village in autumn" }
+    ],
+    "collections": [
+      {
+        "theme": "New Year",
+        "directory": "themes/new-year/",
+        "description": "24 additional New Year's Eve scenes: fireworks, waterfront celebrations and a Danish kransekage table."
+      },
+      {
+        "theme": "Spring in Denmark",
+        "directory": "themes/spring/",
+        "description": "24 additional spring scenes: blossoms, gardens, fresh beech woods, farms and coastal wildflowers."
+      },
+      {
+        "theme": "Summer in Denmark",
+        "directory": "themes/summer/",
+        "description": "24 additional summer scenes: beaches, harbors, green hills, golden fields and a fjord picnic."
+      },
+      {
+        "theme": "Autumn in Denmark",
+        "directory": "themes/autumn/",
+        "description": "24 additional autumn scenes: amber foliage, misty lakes, harvests and stormy coastal landscapes."
+      }
     ]
   }
 }

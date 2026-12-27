@@ -1,12 +1,12 @@
 # Denmark Themes
 
 A Kiosk Satellite screensaver plugin with five selectable themes: **Christmas,
-New Year, Spring in Denmark, Summer in Denmark, and Autumn in Denmark**. Christmas
-rotates through **23 Danish landmark pixel-art scenes**. Each other theme has its
-own dedicated seasonal image: New Year fireworks over Nyhavn, a spring garden in
-Odense, a summer view of Grenen, Skagen, and an autumn Danish village. New Year
-adds animated fireworks, spring adds falling petals, summer adds glowing
-sparkles, and autumn adds falling leaves. Everything is bundled and works offline.
+New Year, Spring in Denmark, Summer in Denmark, and Autumn in Denmark**. Each
+theme rotates through **25 distinct artworks**, for **125 offline scenes** in total.
+Locations and subjects are chosen to reflect each theme, not to repeat the same
+places in every season. Christmas keeps its snow, Santa and calendar candle;
+New Year adds animated fireworks, spring adds falling petals, summer adds
+glowing sparkles, and autumn adds falling leaves. Everything is bundled and works offline.
 The Danish weekday and date can be centered at the top, and scene locations can
 optionally be shown at the bottom. No countdown or music.
 
@@ -19,6 +19,46 @@ optionally be shown at the bottom. No countdown or music.
 | <img src="docs/screenshots/spring.png" alt="Spring theme with falling petals in a Danish garden" width="640"> | <img src="docs/screenshots/summer.png" alt="Summer theme with glowing sparkles at Grenen, Skagen" width="640"> |
 | **Autumn in Denmark** | |
 | <img src="docs/screenshots/autumn.png" alt="Autumn theme with falling leaves in a Danish village" width="640"> | |
+
+## Artwork collections
+
+These galleries show all 25 bundled artworks for each theme, without the animated
+effects or date overlay.
+
+<details>
+<summary>Christmas: markets, snowy towns and festive landmarks (25 artworks)</summary>
+
+![All 25 Christmas artworks](docs/artwork/christmas.png)
+
+</details>
+
+<details>
+<summary>New Year: fireworks, waterfront celebrations and kransekage (25 artworks)</summary>
+
+![All 25 New Year artworks](docs/artwork/new-year.png)
+
+</details>
+
+<details>
+<summary>Spring: blossoms, gardens, fresh forests and lambs (25 artworks)</summary>
+
+![All 25 Spring in Denmark artworks](docs/artwork/spring.png)
+
+</details>
+
+<details>
+<summary>Summer: beaches, harbors, green hills and picnics (25 artworks)</summary>
+
+![All 25 Summer in Denmark artworks](docs/artwork/summer.png)
+
+</details>
+
+<details>
+<summary>Autumn: golden foliage, misty lakes and harvests (25 artworks)</summary>
+
+![All 25 Autumn in Denmark artworks](docs/artwork/autumn.png)
+
+</details>
 
 ## Installation
 
@@ -40,8 +80,10 @@ migrated automatically.
 
 ## Denmark locations
 
-The original three locations have been reimagined for Christmas, with **20 more**
-added to the rotation. These are artistic interpretations, not documentary photos.
+The Christmas collection retains the original scenes and adds Ebeltoft and
+Dragor. Each other collection has its own selection of Danish landmarks,
+landscapes and seasonal activities. These are artistic interpretations, not
+documentary photos.
 
 | Area | Locations |
 | --- | --- |
@@ -51,6 +93,14 @@ added to the rotation. These are artistic interpretations, not documentary photo
 | Towns | Den Gamle By in Aarhus, Ribe, Odense old town, Aalborg old town |
 | Funen and islands | Egeskov Castle, Sonderho on Fano, Svendborg waterfront, Aeroskobing |
 | Coast | Mons Klint, Stevns Klint, Rubjerg Knude Lighthouse, Lokken beach |
+| New Christmas scenes | Ebeltoft Christmas market, Dragor fishing village |
+
+| Theme | Examples from its 25 artworks |
+| --- | --- |
+| New Year | City Hall Square, Amalienborg, Aarhus and Aalborg waterfronts, Koldinghus, Copenhagen rooftop celebrations, a Danish kransekage table |
+| Spring | Copenhagen cherry blossoms, Botanical Gardens, Jelling, Funen apple blossoms, Mols Bjerge lambs, Marselisborg anemones |
+| Summer | Grenen, Dueodde beach, Lokken beach huts, Aeroskobing, Dragor, summer wheat fields and a fjord picnic |
+| Autumn | Dyrehaven deer, Silkeborg mist, Fano dunes, golden beech woods, orchard harvests and coastal storms |
 
 ## Settings
 
@@ -59,7 +109,7 @@ added to the rotation. These are artistic interpretations, not documentary photo
 | Denmark theme | Christmas | Christmas, New Year, Spring in Denmark, Summer in Denmark, or Autumn in Denmark. |
 | Show day and date | On | Danish weekday and full date centered at the top, using the kiosk's local date and time. |
 | Show scene location | Off | Show the current scene's location centered at the bottom. |
-| Time per scene (Christmas) | 30 seconds | Rotate through all 23 Christmas scenes every 5-600 seconds. Other themes show their dedicated seasonal image. |
+| Time per scene | 30 seconds | Rotate through the selected theme's 25 artworks every 5-600 seconds. |
 | Scene sizing | Fill | Fill covers the screen and slowly pans across cropped scenery; Fit shows the whole scene on black. |
 | Snowfall (Christmas) | Steady | Off, Light, Steady, or Blizzard. Blizzard adds faster snow and stronger wind. |
 | Santa flies past (Christmas) | On | A red sleigh and three animated reindeer cross the sky. The first flight begins after five seconds. |
@@ -97,11 +147,13 @@ Kiosk Satellite contacts GitHub to install and update the plugin.
 
 ## Artwork credits and licenses
 
-Artwork was created with AI assistance for this plugin. The 23 Christmas scenes
-were cropped into individual 480-pixel-wide images and quantized to 64 colors.
+Artwork was created with AI assistance for this plugin. The original 23 Christmas
+scenes and four seasonal images retain their 480-pixel-wide, 64-color artwork.
+The 98 new artworks were cropped into individual 320x180 images and quantized to
+32-color pixel-art palettes to keep the installable package below 4 MiB.
 The first three scenes are adaptations based on the openly licensed photographs
-below and retain their respective ShareAlike licenses. The twenty additional
-Christmas scenes and four seasonal theme images are original AI-assisted artwork
+below and retain their respective ShareAlike licenses. The other 22
+Christmas scenes and all 100 seasonal theme images are original AI-assisted artwork
 by JannicSJensen, licensed under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
 Attribution is also bundled at `assets/denmark/photos/credits.json`.
@@ -134,21 +186,22 @@ python3 tools/build.py
 ```
 
 The SDK is a compile-time dependency and is not included in the plugin package.
-The build produces `dist/denmark-themes-1.2.0.zip`, its SHA-256 checksum,
+The build produces `dist/denmark-themes-1.3.0.zip`, its SHA-256 checksum,
 and `dist/kiosk-satellite-plugin.json`. The package must stay below 4 MiB,
 including the artwork.
 
 To change Christmas scenes, replace PNGs under `assets/denmark/photos/` and update
-`DENMARK_SCENES` in `assets/denmark/scenes.js`. To change a seasonal background,
-replace its PNG under `assets/denmark/themes/` and update
-`DENMARK_THEME_SCENES`. Record artwork credits in this README and
+`DENMARK_SCENES` in `assets/denmark/scenes.js`. To change another collection,
+replace PNGs under `assets/denmark/themes/` and update its array in
+`DENMARK_THEME_SCENES`. Keep 25 artworks per theme and stay below the package
+size limit. Record artwork credits in this README and
 `assets/denmark/photos/credits.json`. Only use artwork you have permission to distribute.
 
 For a browser preview, serve `assets/denmark/` with a local web server and open
 `index.html`. The default preview includes snow and Santa.
 
 For a release, update the manifest version and changelog, commit and push,
-then publish the matching GitHub release tag, such as `v1.2.0`.
+then publish the matching GitHub release tag, such as `v1.3.0`.
 The **Release** GitHub Actions workflow tests and builds the plugin, then attaches
 the ZIP, checksum, and manifest. Installable release assets must be built by Actions.
 

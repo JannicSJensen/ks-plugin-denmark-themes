@@ -3,6 +3,7 @@
 
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const { createHash } = require("node:crypto");
 const path = require("node:path");
 const test = require("node:test");
 const vm = require("node:vm");
@@ -50,8 +51,8 @@ test("loads bundled photos before display, rotates and wraps", () => {
   const state = setup({ interval: 5, fit: "contain" });
   assert.equal(state.photo.hidden, true);
   assert.equal(state.photo.style.objectFit, "contain");
-  assert.equal(scenes.length, 23);
-  assert.equal(new Set(scenes.map((scene) => scene.src)).size, 23);
+  assert.equal(scenes.length, 25);
+  assert.equal(new Set(scenes.map((scene) => scene.src)).size, 25);
   const sequence = [...scenes, scenes[0]];
   sequence.forEach((scene, index) => {
     const image = state.pending[index];
@@ -146,15 +147,46 @@ test("passes each valid seasonal theme through and rejects unknown themes", () =
   assert.match(invalid.error.textContent, /Cannot start Denmark Themes/);
 });
 
-test("selects the dedicated seasonal image and leaves static themes on screen", () => {
-  for (const [theme, scene] of Object.entries(sceneData.themes)) {
+test("rotates through 25 distinct artworks for every theme, then wraps", () => {
+  const artworkHashes = new Set();
+  for (const [theme, collection] of Object.entries(sceneData.themes)) {
+    assert.equal(collection.length, 25, theme);
     const state = setup({ theme, interval: 5, showLocation: true });
-    assert.equal(state.pending[0].src, scene.src);
-    assert.equal(fs.existsSync(path.join(__dirname, "../assets/denmark", scene.src)), true);
-    state.pending[0].onload();
-    assert.equal(state.photo.src, scene.src);
-    assert.equal(state.sceneLocation.textContent, scene.title);
-    assert.equal(state.sceneLocation.hidden, false);
-    assert.equal(state.timers.size, 0, theme + " should not schedule a duplicate image");
+    [...collection, collection[0]].forEach((scene, index) => {
+      const image = state.pending[index];
+      assert.equal(image.src, scene.src);
+      if (index < collection.length) {
+        const bytes = fs.readFileSync(path.join(__dirname, "../assets/denmark", scene.src));
+        const hash = createHash("sha256").update(bytes).digest("hex");
+        assert.equal(artworkHashes.has(hash), false, "Reused artwork: " + scene.src);
+        artworkHashes.add(hash);
+      }
+      image.onload();
+      assert.equal(state.photo.src, scene.src);
+      assert.equal(state.sceneLocation.textContent, scene.title);
+      assert.equal(state.sceneLocation.hidden, false);
+      assert.equal(state.timers.size, 1);
+      assert.equal(state.timers.values().next().value.delay, 5000);
+      if (index < collection.length) state.tick();
+    });
   }
+});
+
+test("seasonal rotation pauses while hidden and recovers from an unloadable scene", () => {
+  const state = setup({ theme: "Summer in Denmark" });
+  state.pending[0].onload();
+  state.document.hidden = true;
+  state.listeners.visibilitychange();
+  assert.equal(state.timers.size, 0);
+  state.document.hidden = false;
+  state.listeners.visibilitychange();
+  assert.equal(state.timers.size, 1);
+  state.tick();
+  state.pending[1].onerror();
+  assert.equal(state.error.hidden, false);
+  assert.equal(state.photo.src, "themes/summer.png");
+  state.tick();
+  state.pending[2].onload();
+  assert.equal(state.error.hidden, true);
+  assert.equal(state.photo.src, "themes/summer/mons-klint.png");
 });

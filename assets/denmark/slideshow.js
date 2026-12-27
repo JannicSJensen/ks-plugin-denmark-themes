@@ -31,7 +31,7 @@
         typeof options.showLocation !== "boolean") {
       throw new Error("Invalid slideshow settings.");
     }
-    photos = options.theme === "Christmas" ? DENMARK_SCENES : [DENMARK_THEME_SCENES[options.theme]];
+    photos = DENMARK_THEME_SCENES[options.theme];
     new DenmarkThemeEffects(document.getElementById("effects"), options);
     new DayDateHeader(document.getElementById("day-date"), options.showDayDate);
   } catch (failure) {

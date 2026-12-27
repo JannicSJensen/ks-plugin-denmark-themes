@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0
+
+- Expanded every theme to 25 distinct artworks, for 125 offline scenes in total.
+- Added Danish New Year celebrations, spring gardens, summer beaches and
+  countryside, and autumn foliage and harvest scenes.
+- Added Christmas scenes of Ebeltoft and Dragor, preserving the existing artwork.
+- Enabled scene rotation and the time-per-scene setting for every theme.
+- Added full artwork galleries to the README and optimized the package artwork.
+
 ## 1.2.0
 
 - Added dedicated New Year, spring, summer and autumn Denmark artwork.
