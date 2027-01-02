@@ -138,7 +138,7 @@ test("passes animation defaults for existing installations and honors disabled e
 });
 
 test("passes each valid seasonal theme through and rejects unknown themes", () => {
-  for (const theme of ["Christmas", "New Year", "Spring in Denmark", "Summer in Denmark", "Autumn in Denmark"]) {
+  for (const theme of ["Christmas", "New Year", "Winter in Denmark", "Spring in Denmark", "Summer in Denmark", "Autumn in Denmark"]) {
     const state = setup({ theme });
     assert.equal(state.animationOptions.theme, theme);
   }

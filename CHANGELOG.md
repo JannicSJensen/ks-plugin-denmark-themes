@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0
+
+- Added the missing **Winter in Denmark** theme: 25 new artworks of snowy towns
+  and landmarks, frozen water, winter bathing, sledding and Fastelavn, for 150
+  offline scenes in total.
+- Added a slow, drifting snow effect for the Winter theme.
+- Losslessly recompressed the existing artwork to keep the package below 4 MiB.
+
 ## 1.3.0
 
 - Expanded every theme to 25 distinct artworks, for 125 offline scenes in total.

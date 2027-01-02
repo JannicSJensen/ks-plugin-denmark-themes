@@ -144,7 +144,7 @@ test("disabled effects do no frame work and portrait resize keeps a bounded pixe
 });
 
 test("seasonal themes animate their own effects without Christmas snow or Santa", () => {
-  for (const theme of ["New Year", "Spring in Denmark", "Summer in Denmark", "Autumn in Denmark"]) {
+  for (const theme of ["New Year", "Winter in Denmark", "Spring in Denmark", "Summer in Denmark", "Autumn in Denmark"]) {
     const state = setup({ theme, snow: "Steady", santa: true, candle: true });
     assert.equal(state.animation.flakes.length, 0);
     assert.equal(state.frames.size, 1);

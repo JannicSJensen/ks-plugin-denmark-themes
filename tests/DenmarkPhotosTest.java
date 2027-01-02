@@ -50,11 +50,16 @@ public final class DenmarkPhotosTest {
         assert host.publications == 1 : "Unchanged settings restarted the slideshow";
 
         Map<String, Object> settings = new HashMap<>();
+        settings.put("theme", "Winter in Denmark");
+        plugin.configure(settings);
+        assert host.publications == 2;
+        assert "Winter in Denmark".equals(host.data.get("theme"));
+
         settings.put("theme", "Summer in Denmark");
         settings.put("interval", 60);
         settings.put("fit", "Fit");
         plugin.configure(settings);
-        assert host.publications == 2;
+        assert host.publications == 3;
         assert Double.valueOf(60).equals(host.data.get("interval"));
         assert "Summer in Denmark".equals(host.data.get("theme"));
         assert "contain".equals(host.data.get("fit"));
@@ -65,7 +70,7 @@ public final class DenmarkPhotosTest {
         settings.put("showLocation", true);
         settings.put("santaInterval", 300);
         plugin.configure(settings);
-        assert host.publications == 3;
+        assert host.publications == 4;
         assert "Blizzard".equals(host.data.get("snow"));
         assert Boolean.FALSE.equals(host.data.get("santa"));
         assert Boolean.FALSE.equals(host.data.get("candle"));
@@ -109,7 +114,7 @@ public final class DenmarkPhotosTest {
             plugin.configure(settings);
             throw new AssertionError("Invalid sizing accepted");
         } catch (IllegalArgumentException expected) {}
-        assert host.publications == 3 : "Invalid settings changed the renderer";
+        assert host.publications == 4 : "Invalid settings changed the renderer";
 
         host.active = false;
         plugin.stop();

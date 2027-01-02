@@ -13,6 +13,7 @@ public final class DenmarkPhotosPlugin implements KioskPlugin {
     private static Map<String, Object> options(Map<String, Object> settings) {
         Object theme = settings.containsKey("theme") ? settings.get("theme") : "Christmas";
         if (!"Christmas".equals(theme) && !"New Year".equals(theme) &&
+            !"Winter in Denmark".equals(theme) &&
             !"Spring in Denmark".equals(theme) && !"Summer in Denmark".equals(theme) &&
             !"Autumn in Denmark".equals(theme)) {
             throw new IllegalArgumentException("Choose a valid Denmark theme.");

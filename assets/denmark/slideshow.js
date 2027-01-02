@@ -21,7 +21,7 @@
     if (options.candle === undefined) options.candle = true;
     if (options.showDayDate === undefined) options.showDayDate = true;
     if (options.showLocation === undefined) options.showLocation = false;
-    if (!["Christmas", "New Year", "Spring in Denmark", "Summer in Denmark", "Autumn in Denmark"].includes(options.theme) ||
+    if (!["Christmas", "New Year", "Winter in Denmark", "Spring in Denmark", "Summer in Denmark", "Autumn in Denmark"].includes(options.theme) ||
         !Number.isFinite(options.interval) || options.interval < 5 || options.interval > 600 ||
         !["cover", "contain"].includes(options.fit) ||
         !["Off", "Light", "Steady", "Blizzard"].includes(options.snow) ||

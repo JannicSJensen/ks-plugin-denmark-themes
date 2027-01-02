@@ -49,6 +49,7 @@ class DenmarkThemeEffects {
       size: Math.random() < 0.2 ? 2 : 1
     }));
     const seasonalCount = {
+      "Winter in Denmark": 64,
       "Spring in Denmark": 48,
       "Summer in Denmark": 28,
       "Autumn in Denmark": 48
@@ -66,7 +67,7 @@ class DenmarkThemeEffects {
     this.environment.cancelAnimationFrame(this.request);
     this.lastFrame = null;
     const christmas = !this.options.theme || this.options.theme === "Christmas";
-    const seasonal = ["New Year", "Spring in Denmark", "Summer in Denmark", "Autumn in Denmark"]
+    const seasonal = ["New Year", "Winter in Denmark", "Spring in Denmark", "Summer in Denmark", "Autumn in Denmark"]
       .includes(this.options.theme);
     if (!this.stopped && !this.environment.document.hidden &&
         (christmas ? this.options.snow !== "Off" || this.options.santa || this.options.candle : seasonal)) {
@@ -127,16 +128,19 @@ class DenmarkThemeEffects {
       return;
     }
 
-    const palette = this.options.theme === "Spring in Denmark"
-      ? ["#ffd1df", "#fff0a8", "#f7b6ce"]
-      : this.options.theme === "Autumn in Denmark"
-        ? ["#d95c32", "#f2a638", "#a94d34"]
-        : ["#fff0a8", "#ffe078", "#fff8d1"];
+    const winter = this.options.theme === "Winter in Denmark";
+    const palette = winter
+      ? ["#ffffff", "#e6f4ff", "#c7dcf5"]
+      : this.options.theme === "Spring in Denmark"
+        ? ["#ffd1df", "#fff0a8", "#f7b6ce"]
+        : this.options.theme === "Autumn in Denmark"
+          ? ["#d95c32", "#f2a638", "#a94d34"]
+          : ["#fff0a8", "#ffe078", "#fff8d1"];
     for (const particle of this.seasonalParticles) {
       particle.phase += delta * 2;
-      if (this.options.theme === "Autumn in Denmark" || this.options.theme === "Spring in Denmark") {
+      if (winter || this.options.theme === "Autumn in Denmark" || this.options.theme === "Spring in Denmark") {
         particle.x += Math.sin(particle.phase) * delta * 13;
-        particle.y += particle.speed * delta;
+        particle.y += particle.speed * (winter ? 0.6 : 1) * delta;
         if (particle.y > height + 4) {
           particle.y = -4;
           particle.x = Math.random() * width;
@@ -148,12 +152,14 @@ class DenmarkThemeEffects {
           particle.x = Math.random() * width;
         }
       }
-      context.fillStyle = palette[Math.floor(particle.phase) % palette.length];
+      context.fillStyle = palette[winter ? particle.size : Math.floor(particle.phase) % palette.length];
       const x = Math.floor(particle.x);
       const y = Math.floor(particle.y);
       if (this.options.theme === "Summer in Denmark") {
         context.fillRect(x, y - 1, 1, 3);
         context.fillRect(x - 1, y, 3, 1);
+      } else if (winter) {
+        context.fillRect(x, y, particle.size, particle.size);
       } else {
         context.fillRect(x, y, particle.size + 1, particle.size);
       }

@@ -1,12 +1,14 @@
 # Denmark Themes
 
-A Kiosk Satellite screensaver plugin with five selectable themes: **Christmas,
-New Year, Spring in Denmark, Summer in Denmark, and Autumn in Denmark**. Each
-theme rotates through **25 distinct artworks**, for **125 offline scenes** in total.
+A Kiosk Satellite screensaver plugin with six selectable themes: **Christmas,
+New Year, Winter in Denmark, Spring in Denmark, Summer in Denmark, and Autumn in
+Denmark**. Each theme rotates through **25 distinct artworks**, for **150 offline
+scenes** in total.
 Locations and subjects are chosen to reflect each theme, not to repeat the same
 places in every season. Christmas keeps its snow, Santa and calendar candle;
-New Year adds animated fireworks, spring adds falling petals, summer adds
-glowing sparkles, and autumn adds falling leaves. Everything is bundled and works offline.
+New Year adds animated fireworks, winter adds slow drifting snow, spring adds
+falling petals, summer adds glowing sparkles, and autumn adds falling leaves.
+Everything is bundled and works offline.
 The Danish weekday and date can be centered at the top, and scene locations can
 optionally be shown at the bottom. No countdown or music.
 
@@ -17,8 +19,8 @@ optionally be shown at the bottom. No countdown or music.
 | <img src="docs/screenshots/christmas.png" alt="Christmas theme with falling snow and the calendar candle" width="640"> | <img src="docs/screenshots/new-year.png" alt="New Year theme with fireworks over Nyhavn" width="640"> |
 | **Spring in Denmark** | **Summer in Denmark** |
 | <img src="docs/screenshots/spring.png" alt="Spring theme with falling petals in a Danish garden" width="640"> | <img src="docs/screenshots/summer.png" alt="Summer theme with glowing sparkles at Grenen, Skagen" width="640"> |
-| **Autumn in Denmark** | |
-| <img src="docs/screenshots/autumn.png" alt="Autumn theme with falling leaves in a Danish village" width="640"> | |
+| **Autumn in Denmark** | **Winter in Denmark** |
+| <img src="docs/screenshots/autumn.png" alt="Autumn theme with falling leaves in a Danish village" width="640"> | <img src="docs/screenshots/winter.png" alt="Winter theme with drifting snow over skaters on Copenhagen's lakes" width="640"> |
 
 ## Artwork collections
 
@@ -36,6 +38,13 @@ effects or date overlay.
 <summary>New Year: fireworks, waterfront celebrations and kransekage (25 artworks)</summary>
 
 ![All 25 New Year artworks](docs/artwork/new-year.png)
+
+</details>
+
+<details>
+<summary>Winter: frozen water, snowy towns, winter bathing and Fastelavn (25 artworks)</summary>
+
+![All 25 Winter in Denmark artworks](docs/artwork/winter.png)
 
 </details>
 
@@ -98,6 +107,7 @@ documentary photos.
 | Theme | Examples from its 25 artworks |
 | --- | --- |
 | New Year | City Hall Square, Amalienborg, Aarhus and Aalborg waterfronts, Koldinghus, Copenhagen rooftop celebrations, a Danish kransekage table |
+| Winter | Skating on Copenhagen's lakes, deer in Dyrehaven, Kastrup Sea Bath, the frozen Wadden Sea, Ærøskøbing, Højerup Church, Fastelavn |
 | Spring | Copenhagen cherry blossoms, Botanical Gardens, Jelling, Funen apple blossoms, Mols Bjerge lambs, Marselisborg anemones |
 | Summer | Grenen, Dueodde beach, Lokken beach huts, Aeroskobing, Dragor, summer wheat fields and a fjord picnic |
 | Autumn | Dyrehaven deer, Silkeborg mist, Fano dunes, golden beech woods, orchard harvests and coastal storms |
@@ -106,7 +116,7 @@ documentary photos.
 
 | Setting | Default | Behavior |
 | --- | --- | --- |
-| Denmark theme | Christmas | Christmas, New Year, Spring in Denmark, Summer in Denmark, or Autumn in Denmark. |
+| Denmark theme | Christmas | Christmas, New Year, Winter in Denmark, Spring in Denmark, Summer in Denmark, or Autumn in Denmark. |
 | Show day and date | On | Danish weekday and full date centered at the top, using the kiosk's local date and time. |
 | Show scene location | Off | Show the current scene's location centered at the bottom. |
 | Time per scene | 30 seconds | Rotate through the selected theme's 25 artworks every 5-600 seconds. |
@@ -148,12 +158,12 @@ Kiosk Satellite contacts GitHub to install and update the plugin.
 ## Artwork credits and licenses
 
 Artwork was created with AI assistance for this plugin. The original 23 Christmas
-scenes and four seasonal images retain their 480-pixel-wide, 64-color artwork.
-The 98 new artworks were cropped into individual 320x180 images and quantized to
-32-color pixel-art palettes to keep the installable package below 4 MiB.
+scenes and the initial seasonal images retain their 480-pixel-wide, 64-color artwork.
+The 122 collection artworks were cropped into individual 320x180 images and quantized
+to 32-color pixel-art palettes to keep the installable package below 4 MiB.
 The first three scenes are adaptations based on the openly licensed photographs
 below and retain their respective ShareAlike licenses. The other 22
-Christmas scenes and all 100 seasonal theme images are original AI-assisted artwork
+Christmas scenes and all 125 seasonal theme images are original AI-assisted artwork
 by JannicSJensen, licensed under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
 Attribution is also bundled at `assets/denmark/photos/credits.json`.
@@ -186,7 +196,7 @@ python3 tools/build.py
 ```
 
 The SDK is a compile-time dependency and is not included in the plugin package.
-The build produces `dist/denmark-themes-1.3.0.zip`, its SHA-256 checksum,
+The build produces `dist/denmark-themes-1.4.0.zip`, its SHA-256 checksum,
 and `dist/kiosk-satellite-plugin.json`. The package must stay below 4 MiB,
 including the artwork.
 
@@ -201,7 +211,7 @@ For a browser preview, serve `assets/denmark/` with a local web server and open
 `index.html`. The default preview includes snow and Santa.
 
 For a release, update the manifest version and changelog, commit and push,
-then publish the matching GitHub release tag, such as `v1.3.0`.
+then publish the matching GitHub release tag, such as `v1.4.0`.
 The **Release** GitHub Actions workflow tests and builds the plugin, then attaches
 the ZIP, checksum, and manifest. Installable release assets must be built by Actions.
 
